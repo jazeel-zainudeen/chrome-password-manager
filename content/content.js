@@ -90,9 +90,6 @@
     }
   }
 
-  // Immediately inject global suppression styles at document_start
-  injectGlobalSuppressionStyles();
-
   // Early mutation observer to intercept input elements before Chrome renders or autofocuses them
   const earlyDomObserver = new MutationObserver((mutations) => {
     let hasNewInputs = false;
@@ -458,7 +455,6 @@
       }
     });
 
-    injectGlobalSuppressionStyles();
   }
 
   /**
@@ -528,28 +524,6 @@
     } catch (e) {
       // Guard against any unexpected DOM exceptions
     }
-  }
-
-  /**
-   * Injects CSS rule to hide Chrome's internal auto-fill icons.
-   */
-  function injectGlobalSuppressionStyles() {
-    if (document.getElementById('passwords-native-suppression-styles')) return;
-    const style = document.createElement('style');
-    style.id = 'passwords-native-suppression-styles';
-    style.textContent = `
-      input::-webkit-credentials-auto-fill-button,
-      input::-webkit-contacts-auto-fill-button,
-      input::-webkit-caps-lock-indicator {
-        visibility: hidden !important;
-        display: none !important;
-        pointer-events: none !important;
-        height: 0 !important;
-        width: 0 !important;
-        margin: 0 !important;
-      }
-    `;
-    (document.head || document.documentElement).appendChild(style);
   }
 
   /**

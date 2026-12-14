@@ -32,6 +32,9 @@
       "matches": [
         "<all_urls>"
       ],
+      "css": [
+        "content/suppression.css"
+      ],
       "js": [
         "utils/storage.js",
         "content/content.js"
